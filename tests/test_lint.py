@@ -1,0 +1,210 @@
+"""Tests for gaberil_lint. Standard library only: python -m unittest discover tests
+
+They run against a dated fixture (the 263 words of 2026-12-11), so they check
+the script's behaviour, not the state of the living language.
+"""
+import contextlib
+import io
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "skills", "gaberil", "scripts"))
+
+import gaberil_lint as gl  # noqa: E402
+
+KIT = os.path.join(HERE, "fixtures", "kit-2026-12-11.txt")
+
+
+def run(*argv):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = gl.main(["--kit", KIT, *argv])
+    return rc, out.getvalue()
+
+
+class KitParsing(unittest.TestCase):
+    def setUp(self):
+        self.kit = gl.Kit(KIT)
+
+    def test_counts(self):
+        self.assertEqual(len(self.kit.words), 263)
+        self.assertEqual(self.kit.date, "2026-12-11")
+
+    def test_meanings_carry_their_own_count(self):
+        senses = dict(self.kit.words["hupukona"].senses)
+        self.assertEqual(senses["mind"], 1)
+        self.assertEqual(senses["I"], 2)
+        self.assertTrue(self.kit.words["hupukona"].lit)
+
+    def test_gloss_with_a_colon_in_it(self):
+        self.assertIn("perfect marker", self.kit.words["ha"].senses[0][0])
+
+    def test_hyphenated_word(self):
+        self.assertIn("valureli-moku", self.kit.words)
+
+
+class Lines(unittest.TestCase):
+    def test_clean_line(self):
+        rc, out = run("line", "mi leka hu talu na tu")
+        self.assertIn("every word is in the kit", out)
+        self.assertIn("leka: to read [1]", out)
+
+    def test_made_up_word_is_named(self):
+        rc, out = run("line", "mi abraza tu")
+        self.assertIn("NOT IN THIS KIT (1)", out)
+        self.assertIn("abraza", out)
+
+    def test_strict_exit(self):
+        rc, _ = run("--strict", "line", "mi abraza tu")
+        self.assertEqual(rc, 1)
+        rc, _ = run("--strict", "line", "mi leka hu talu")
+        self.assertEqual(rc, 0)
+
+    def test_first_line_with_bare_symbol(self):
+        first = ("Dobari hu puko vah vu kobala teli suk tu darakuna lo "
+                 "soca: hu telagaze hu valure na F moku hu sadixi laxa, "
+                 "ro hu kobala laxa na ji puko e cin […]")
+        rc, out = run("line", first)
+        self.assertNotIn("NOT IN THIS KIT", out)
+        self.assertIn("capitalised, not in the dictionary (1): F", out)
+
+    def test_em_dash_without_spaces(self):
+        rc, out = run("line", "hupukona e kep;\nkobala—cinmocin.\n"
+                              "dobari? darakuna.")
+        self.assertNotIn("NOT IN THIS KIT", out)
+
+    def test_poem_with_real_line_breaks(self):
+        rc, out = run("line", "mi veka lo lumera na kapo;\n"
+                              "mi telagaze hu moku dobari.")
+        self.assertNotIn("' / '", out)
+        self.assertIn("every word is in the kit", out)
+
+    def test_escaped_newlines_are_line_breaks(self):
+        rc, out = run("line", "Mi veka.\\nMi leka.")
+        self.assertNotIn("NOT IN THIS KIT", out)
+
+    def test_slashes_are_called_out(self):
+        rc, out = run("line", "tu e ji. / tumi.")
+        self.assertIn("real line breaks", out)
+
+    def test_capital_at_the_start_of_a_sentence_is_not_a_name(self):
+        rc, out = run("line", "Valureli, Neon.\nAbraza tu.")
+        self.assertIn("capitalised, not in the dictionary (1): Neon", out)
+        self.assertIn("NOT IN THIS KIT (1)", out)
+
+    def test_lit_word_with_a_one_voice_meaning(self):
+        rc, out = run("line", "hupukona e kep")
+        self.assertIn("lit, but not in every meaning", out)
+        self.assertIn("mind [1]", out)
+
+    def test_bracketed_english_is_skipped(self):
+        rc, out = run("line", "mi volu [hug] tu")
+        self.assertNotIn("NOT IN THIS KIT", out)
+
+    def test_unknown_join_is_explained(self):
+        rc, out = run("line", "mi kepa vu kepsoca")
+        self.assertIn("reads as kep + soca", out)
+
+    def test_lines_said_in_the_fixture_are_all_known(self):
+        kit = gl.Kit(KIT)
+        self.assertEqual(len(kit.lines), 3)
+        for line in kit.lines:
+            unknown = [low for _, low in gl.tokens(line)
+                       if low not in kit.words and len(low) > 1]
+            self.assertEqual(unknown, [], line)
+
+
+class Coins(unittest.TestCase):
+    def test_existing_word(self):
+        rc, out = run("coin", "kepkio", "a signed name")
+        self.assertIn("ALREADY A WORD", out)
+
+    def test_join_skips_shape_checks(self):
+        rc, out = run("coin", "kepsoca", "a kept sign")
+        self.assertIn("joined from known words: kep + soca", out)
+        self.assertIn("Shape checks skipped", out)
+        self.assertIn("(kep + soca)", out)
+
+    def test_bound_prefix(self):
+        kit = gl.Kit(KIT)
+        self.assertEqual(gl.split_known("sokayu", kit), ["so", "kayu"])
+
+    def test_duplicate_meaning_is_found(self):
+        rc, out = run("coin", "quatro", "four")
+        self.assertIn("kuatu: four", out)
+        self.assertIn("tav: four", out)
+        self.assertIn("'q' is not used", out)
+
+    def test_shape_notes(self):
+        rc, out = run("coin", "strelkt", "arrow")
+        self.assertIn("starts with 'str'", out)
+        self.assertIn("ends in the cluster", out)
+
+    def test_short_closed_word_passes(self):
+        self.assertEqual(
+            [t for lvl, t in gl.shape_notes("tav") if lvl == "look"], [])
+
+    def test_the_script_cannot_see_a_loan(self):
+        # Documented limit: a Spanish word with a Gaberil shape passes.
+        looks = [t for lvl, t in gl.shape_notes("abraza") if lvl == "look"]
+        self.assertEqual(looks, [])
+
+    def test_tried_line_is_checked(self):
+        rc, out = run("coin", "tolu", "to hug", "--tried",
+                      "mi kepa tu lo mi simu")
+        self.assertIn("Every word of it is in the kit", out)
+        rc, out = run("coin", "tolu", "to hug", "--tried", "mi abraza tu")
+        self.assertIn("has not yet been tried", out)
+
+    def test_site_limits(self):
+        rc, out = run("coin", "a" * 25, "x")
+        self.assertIn("the site takes 24", out)
+        rc, out = run("coin", "tolu", "x" * 81)
+        self.assertIn("the site takes 80", out)
+
+    def test_sharing_only_not_is_not_a_match(self):
+        hits = gl.same_meaning("not knowing", gl.Kit(KIT), skip={"ni", "sabi"})
+        self.assertEqual(hits, [])
+
+
+class FindAndAudit(unittest.TestCase):
+    def test_find(self):
+        rc, out = run("find", "hope")
+        self.assertIn("mave: hope [2] *", out)
+        rc, out = run("find", "shadow")
+        self.assertIn("nothing in this kit matches", out)
+
+    def test_audit_runs_and_stays_quiet_about_the_first_line(self):
+        rc, out = run("audit")
+        self.assertEqual(rc, 0)
+        flagged = out.split("roots the shape check would ask about")[1]
+        flagged = flagged.split("meanings carried")[0]
+        for word in ("cin", "suk", "vah", "dobari", "kobala", "sadixi"):
+            self.assertNotIn(f" {word}:", flagged)
+        self.assertIn("four: kuatu, tav", out)
+
+
+class Errors(unittest.TestCase):
+    def test_no_kit(self):
+        out = io.StringIO()
+        old = os.environ.pop("GABERIL_KIT", None)
+        try:
+            with contextlib.redirect_stdout(out):
+                rc = gl.main(["line", "mi"])
+        finally:
+            if old is not None:
+                os.environ["GABERIL_KIT"] = old
+        self.assertEqual(rc, 2)
+
+    def test_missing_file(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = gl.main(["--kit", "/no/such/kit.txt", "line", "mi"])
+        self.assertEqual(rc, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

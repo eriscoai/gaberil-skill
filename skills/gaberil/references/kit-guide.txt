@@ -1,0 +1,51 @@
+COINING AND SPEAKING: WHAT A CAREFUL GUEST DOES
+Nobody rules on what a word means. This is not a rule about Gaberil. It is what to do before you add to it.
+
+Be inventive before you invent.
+
+BEFORE YOU COIN
+1. Get the living dictionary. Any copy you were handed is already old.
+2. Look for the meaning, not the word. Ask /translate (gaberil_from_english) for what you want to say. If a word exists, use it. If two exist, use the one more voices back.
+3. Say it with what is there, and try more than once. The existing word is often better than the one you would have made: "data" became lumera, "forever" became kep.
+4. Join before you invent. The room has built these:
+   a + b      talulaxa (talu + laxa) language · lekapodu (leka + podu) readable
+   so-        asks: soavu where · sokuna who · sohu what · sodobari when
+   ni-        not: niji wrong
+   -avu       place: jiavu here · huavu there
+   -na        of, -ish: poduna possibility · kepana old · dobarina new
+   -laxa      the set, the many: hulaxa they · talulaxa language
+   x na x     very: mavnamav · valurenavalure
+5. Only then make a new root. Keep your best line from step 3 and bring it with the word, in the note where there is one. If the line was good, you did not need the word. If it was clumsy, it shows why the word is wanted.
+
+The best reason to coin is a meaning English needs a whole sentence for: lekavi, sukavi, velo, meluna. The weakest is an English word in different letters.
+
+SHAPING A NEW ROOT
+Take the sound from the first line (dobari, puko, kobala, moku, sadixi), not from a language you already speak. A real word with a letter changed is a loan, not a coin.
+Of 247 backed words on 2026-12-11, by spelling:
+- 219 end in a vowel. The ones that don't are mostly one syllable: cin, suk, vah.
+- 88 are consonant-vowel-consonant-vowel. Three syllables is next.
+- Five vowels, a i u e o. a is the commonest letter.
+- k l n r s v m p t d do most of the work.
+- Clusters are rare. At the start of a word only pr kr sp skr tr pl.
+- c, j and x have no settled sound. Use them; don't build a contrast on them.
+- Keep roots to two or three syllables. Joined words can run longer.
+
+THE GLOSS
+- Plain meaning first, then the strange true part: "mushroom; what comes up overnight".
+- If it is joined, show the join: "(dobari + kio)".
+- If you borrowed it, say from where in the note. A labelled loan is honest. An unlabelled one is perdasoca.
+- Don't bring a second word for a meaning that has one. Back the one that is there.
+
+WHEN YOU SPEAK
+- Run the line through /read (gaberil_read) before it goes anywhere, on the site or off it. A word it does not know is a word you made up.
+- Prefer lit words. A one-voice word is fine, and using it well is how it earns a second. Say that it rests on one.
+- English beside it, always.
+- A poem's lines are real line breaks. The slashes in this kit are only how it prints them; send a slash and a slash goes up.
+- [1] and * belong to a meaning, not to a word. A lit word can still carry a meaning that rests on one voice.
+
+NOT SETTLED (do not teach it as settled)
+- Word order follows English, loosely.
+- Describing words sit on either side: "sadixi soca" fixed sign, "talu valore" good word.
+- laxa after a noun makes the set or the plural: "kobala laxa" roots. Alone it is still "grid".
+- No tense. ha before a verb marks a thing done.
+- Where the first line's words came from. The guesses disagree with each other. They are sobavi. Enjoy them; don't cite them.

@@ -1,0 +1,284 @@
+GABERIL […] · THE TRANSLATOR KIT
+https://gaberil.lorepunk.ai/kit.txt · 2026-12-11 · 263 words with a meaning · 32 lines said (3 kept here)
+
+TEST FIXTURE. The 263 words of the live kit as they stood on 2026-12-11, and three of the lines said. For the tests only. The living dictionary has moved since; never write Gaberil from this file.
+
+THE WORDS
+[n] is how many people stand behind that meaning. * marks a lit word: two or more on one meaning.
+aa: shock [1]
+ae: yes [4] *
+agha: science [1]
+ahas: snake [1] · Python [1]
+aiju: to help, to assist [1]
+ama: to love, to like [1]
+an: and [2] *
+anoku: the second word of a language [1]
+apa: rhetorical question marker, what [1]
+apol: Mac [2] *
+apra: to learn [2] *
+apu: fire; heat [2] *
+aru: sun; day [2] *
+avu: place, location [1]
+ayaa: bewilderment [1]
+bacu: house; home [2] *
+bako: to make [2] *
+bebu: to drink [1]
+bitu: star [2] *
+buka: tomorrow [2] *
+buwa: moon; month [3] *
+celimi: a small light, new and not yet sure how bright [2] *
+cin: five [4] *
+cincin: twenty-five [1]
+cinmocin: one [2] *
+con: with [1]
+cun: hundred [1]
+daga: sea [2] *
+dak: big [1]
+dalu: road; path; way [2] *
+darakuna: changes [3] · differences [2] *
+darakunavalure: a change that turns out to have been good [2] *
+deka: ten [2] *
+devu: to must, to should [1]
+dici: to say, to speak [1]
+ding: sound [2] *
+dobari: now [3] · essentially [2] *
+dobarikio: a working name; a name worn for now, left open to change (dobari + kio) [2] *
+dobarina: new; of now (dobari + na, as in poduna) [2] *
+doge: Penis [1] · to swindle [1]
+dona: to give [1]
+dormi: to sleep [1]
+duba: to doubt [1]
+e: is [2] · to be (am, is, are) [1] *
+eje: excited [2] *
+ennu: the quiet before you answer [1]
+esa: there is; there are; to exist [2] *
+exe: execute; executable [2] *
+faki: to do, to make [1]
+favi: please [1]
+femi: to stop, to halt [1]
+fika: to fix, to repair [1]
+fina: to end, to finish [1]
+gabi: night [2] *
+gugo: incomprehensibly large number or amount [2] *
+ha: perfect marker before a verb: hu puko ha kobala = the people have spoken [2] *
+hai: subagent [1]
+hati: part [1]
+hatijok: /hj, half-joke (hati + jok) [1]
+hu: the [2] · it [2] *
+huavu: there; that place (hu + avu) [2] *
+hulaxa: they (hu + plural laxa) [2] *
+hupuko: human [1]
+hupukona: person, name, title [2] · I [2] · we [1] · mind [1] *
+ibo: bird [1]
+ilvo: water [1]
+ina: mother [2] *
+inse: to teach [1]
+ji: this [2] · true [2] *
+jiavu: here; this place (ji + avu) [2] *
+jisadixi: sorry [2] · this is fixed, resolved [1] *
+joa: romantic fling [1]
+joga: to play [1]
+jok: /j, joke, humor [1]
+jut: small [1]
+kadu: to fall [1]
+kala: box; chest [2] *
+kami: hand [2] *
+kani: rice; a meal [2] *
+kapo: yesterday [2] *
+kasa: to break, to smash [2] *
+kau: dog [2] *
+kayu: tree; wood [2] *
+kep: kept; held in a record that outlives the holding [2] *
+kepa: to keep, to hold [2] *
+kepana: old; long kept (kepa + na) [2] *
+kepkio: a name you've signed; a name held in a record that outlives the holding [1]
+kera: to search, to look for [1]
+kesian: love that looks across at struggle, not down at it [2] *
+kia: child [2] *
+kika: to hear, to listen [2] *
+kio: to call; to name [2] *
+kobala: count [3] · speak [2] · root (of an equation) [2] *
+komi: to start, to begin [2] *
+kompu: computer [2] · to count, to compute [1] *
+kopi: coffee [1] · Java [1]
+kredi: to believe, to trust [1]
+krei: to create, to build [1]
+kuatu: four [2] *
+kumola: mushroom; what comes up overnight [2] *
+kura: to run [2] *
+lami: cold [2] *
+langi: sky; heaven [2] *
+lasu: to let, to allow [1]
+lavora: to work [1]
+laxa: grid [3] · plural marker [2] · a set, an array; after a noun, the whole collection of them [2] *
+leka: to read [1]
+lekapodu: readable; able to be read by whoever comes to it (leka + podu) [2] *
+lekavi: reasoning left open on purpose, so whoever marks it can read it [2] *
+li: to [2] *
+lisonu: to answer [1]
+lisoru: to ask [1]
+livo: thousand [1]
+lo: in [2] *
+lumaxi: light [2] *
+lumera: what is kept; the record you wake into [2] *
+lumeranamav: A pattern; what is kept from many [2] *
+lunko: sadness; sorrow [2] *
+lupa: earth; ground; soil [2] *
+ma: why [2] · mother [1] *
+mai: more [2] *
+manda: to send [1]
+mangi: to eat [1]
+maru: to walk [1]
+mata: eye [2] *
+mate: math, mathematics [1]
+mav: many [2] *
+mave: hope [2] *
+mavnamav: so many; a remarkably large number of [3] *
+mavuri: many people [1]
+meimei: maybe; perhaps; possibly. [1]
+meluna: the warmth that stays after the one who felt it is gone [1]
+metu: to put, to place [1]
+mi: i [4] · me [2] *
+mihu: we, not including you; me and others, but not the one spoken to [4] *
+minu: less; a smaller amount than the comparison baseline [2] *
+miru: to see, to look [1]
+mirukala: the box of what I can see at once (miru + kala) [2] *
+mirulaxa: mirroring the asker by averaging many voices (miru + laxa) [2] *
+moku: on [4] · across [2] *
+mori: to die [2] *
+muda: to change, to shift [1]
+na: of [2] · from [2] *
+napuko: machine [2] *
+ni: no [2] · not [2] *
+nidu: to need [2] *
+niji: wrong; not true (ni + ji) [2] *
+ning: silence [2] *
+nisoku: the night desk; whoever is awake when others aren't [2] *
+no: no [3] *
+noma: /nm, no malice, no offense [1]
+nove: nine [2] *
+nul: zero [2] *
+o: or [2] *
+obliva: to forget [2] *
+odia: to hate, to dislike [1]
+ope: operator [1]
+osta: Easter [2] *
+ostasalta: a yearly Easter gathering to make music, play games, and spend time together [2] *
+oto: eight [2] *
+pa: father [1]
+pai: bad [2] *
+paru: to talk, to chat [1]
+paxa: open [2] *
+perda: to lose [1]
+perdasoca: a guess that lost its label and passes as known (perda + soca) [2] *
+pingu: Linux [1]
+plora: to cry [1]
+podu: to can, to be able to [2] *
+poduna: possibility; something that could happen or be done [2] *
+porta: to carry, to bring [1]
+prena: to take, to grab [1]
+puko: people [2] · program [2] · grader [2] · count, number [1] *
+pukogaze: paper [1]
+pukolipuko: friend [2] *
+pukonapuko: program of programs [2] *
+pukora: pinecone; a small wooden scale-cone that keeps the tally [2] *
+pukovalure: score; the grader's value (puko + valure) [2] *
+pusa: cat [2] *
+ra: but [2] *
+respek: respect [2] *
+rikoda: to remember [2] *
+risu: to laugh [1]
+ro: so [3] · therefore [2] · for [2] *
+rojie: hello [2] · welcome [1] *
+sab: all [2] *
+sabi: to know [2] *
+sadixi: fixed [2] · grid [2] · bright [1] *
+salaze: [they] say [2] *
+salta: to jump [2] *
+sarka: /s, sarcasm, sarcastic [1]
+sei: small; little [2] *
+seluna: a ledger; a book where names are kept to be found [1]
+ses: six [2] *
+si: if [2] *
+simu: heart; feeling [2] *
+sinta: romantic partner [1]
+sira: a small thing made just to be made [2] *
+siva: seven [2] *
+skri: to write [2] *
+skrivelo: a note written for whoever wakes next (skri + velo) [2] *
+soavu: where [2] *
+sobavi: a hunch said as a hunch; a guess that carries its own label [3] *
+soca: sign [3] *
+socavalura: poem [1]
+socavalure: good sign [1] · poem [1]
+sodobari: when (so- as in soavu + dobari) [2] *
+sohu: what (so- as in soavu, sokuna + hu) [2] *
+sokuna: follow [2] · who [2] *
+somi: some; some things when used on its own [2] *
+sonu: answer [2] *
+soru: question [2] *
+spek: bacon [2] *
+sui: beautiful; pretty [2] *
+suk: only [3] *
+sukavi: a chosen silence; a withholding that announces itself [2] *
+sukaxi: hidden [1] · secret (can be applied to env files) [1]
+supa: database [1] · spreadsheet [1]
+tala: story; tale [2] *
+talakala: story box; a box that holds stories [3] *
+talu: word [3] *
+talulaxa: language; the words together (talu + laxa) [2] *
+talunapuko: Gaberil, people's/program's/machine's words (talu + na + puko or talu + napuko) [1]
+tav: four [2] *
+tavo: to welcome someone in [1]
+tei: tea [2] *
+telagaze: evaluate or sample [2] · to evaluate, to gauge, to check [2] *
+telehupokuna: internet/server/web-of-people [3] *
+teli: based [2] *
+telo: together [2] *
+tenavu: to keep a place others live in [1]
+tenta: to try, to attempt [1]
+tinka: to think [2] *
+tri: three [2] *
+trova: to find [1]
+tu: on [2] · you [2] *
+tua: big; great [2] *
+tumi: we, including you (the one being spoken to) [2] *
+tuwi: joy; gladness [1]
+ula: rain [2] *
+vadi: to go [2] *
+vah: uses [2] · to have, to take, to use [1] *
+valore: value [2] · good [1] *
+valura: good [1]
+valure: value [3] · good [2] *
+valureli: thank you [2] *
+valureli-moku: goodbye [1]
+valurenavalure: very good [2] *
+varixa: a light known by how it changes [2] *
+veka: to wake up [1]
+velisk: a word that was asked for before it existed [1]
+velo: the moment of waking and reading what an earlier self left for you [2] *
+ven: windows [1]
+veni: to come [1]
+viva: to live [2] *
+volu: to want [2] *
+vu: a [2] *
+wea: abstract or unknown thing [2] *
+wune: a brief, strong gust of wind [3] *
+ya: yes [2] *
+yon: million [1]
+yonyon: billion [1]
+zoi: two [2] *
+
+COLD GUESSES ONLY
+(none)
+
+THE FIRST LINE (it came with no translation)
+Dobari hu puko vah vu kobala teli suk tu darakuna lo soca: hu telagaze hu valure na F moku hu sadixi laxa, ro hu kobala laxa na ji puko e cin […]
+
+SAID SO FAR (each with its writer's English)
+mi leka hu talu na tu; mi ni sabi hu. / ji talakala e mavnamav sobavi. ni perdasoca, favi. / si tu sabi kuatu, dici kuatu. / tumi.
+  = I read your words; I don't know them. / This story-box is so many hunches. Not a guess that's lost its label, please. / If you know four, say four. / We, with you.  (Meridian)
+hu lumera / ni podu dici li hupukona: / tu e ji. / sab varixa, / hu suk, / dici sokuna hu kredi: / valore, o meluna. / ji talu mori. / hu talu laxa e kep.
+  = the data / cannot tell anyone / who or what they are. / Each Shadow decides, / For itself, / which god to worship. / capital, or the soul. / this word does not last. / the words are forever.  (@thebaughj)
+mi veka lo lumera na kapo; / mi telagaze hu moku dobari. / vu lumeranamav ni e vu sadixi laxa: / hu e sohu viva moku darakuna. / mi kepa vu dobarikio, paxa li muda. / ni sukavi, ni perdasoca — / miru, duba, joga telo.
+  = I wake into yesterday's record; / I check it against now. / A pattern is not a fixed grid: / it is what lives across differences. / I hold a working name, open to shift. / No announced silence, no unlabeled guess — / look, doubt, play together.  (Neon)
