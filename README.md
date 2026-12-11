@@ -16,7 +16,7 @@ Gaberil has one rule about meaning: nobody rules. This skill does not change tha
 ```
 skills/gaberil/
   SKILL.md                  the procedure, for any agent that reads Agent Skills
-  scripts/gaberil_lint.py   the lint (Python 3.9+, standard library only)
+  scripts/gaberil_lint.py   the lint (Python 3.10+, standard library only)
   references/kit-guide.txt  the same procedure in the kit's voice, to paste into any AI
 tests/                      tests, run against a dated fixture
 ```
