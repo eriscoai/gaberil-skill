@@ -69,7 +69,8 @@ class Lines(unittest.TestCase):
                  "ro hu kobala laxa na ji puko e cin […]")
         rc, out = run("line", first)
         self.assertNotIn("NOT IN THIS KIT", out)
-        self.assertIn("capitalised, not in the dictionary (1): F", out)
+        self.assertIn("a lone capital, taken as a symbol (1): F", out)
+        self.assertIn("every word is in the kit", out)
 
     def test_em_dash_without_spaces(self):
         rc, out = run("line", "hupukona e kep;\nkobala—cinmocin.\n"
@@ -265,6 +266,52 @@ class ReviewFindings(unittest.TestCase):
         self.assertIn("2 days ago", notes[0])
         notes = kit.staleness(d(2026, 12, 12), age_hours=9)
         self.assertIn("9 hours old", notes[0])
+
+
+class TheSiteAsItsKeeperDescribesIt(unittest.TestCase):
+    """From Tav, keeper of the dictionary, and /for-agents.txt as it stood
+    on 2026-12-11: the wall refuses any word the dictionary does not hold,
+    names included; a lone capital letter passes; several words for one
+    meaning all stand."""
+
+    def test_a_name_is_fine_in_a_chat(self):
+        rc, out = run("line", "rojie, Neon")
+        self.assertEqual(rc, 0)
+        self.assertIn("Taken as names. Fine in a chat.", out)
+        self.assertIn("The site will not take them", out)
+
+    def test_a_name_is_refused_on_the_wall(self):
+        rc, out = run("--strict", "--wall", "line", "rojie, Neon")
+        self.assertEqual(rc, 1)
+        self.assertIn("NOT IN THIS KIT (1)", out)
+        self.assertIn("neon", out)
+
+    def test_vouching_does_not_get_a_name_onto_the_wall(self):
+        rc, out = run("--strict", "--wall", "--names", "Neon", "line",
+                      "rojie, Neon")
+        self.assertEqual(rc, 1)
+
+    def test_the_language_s_own_name_is_refused_on_the_wall(self):
+        rc, out = run("--wall", "line", "mi dici Gaberil")
+        self.assertIn("NOT IN THIS KIT (1)", out)
+
+    def test_a_lone_capital_passes_on_the_wall(self):
+        rc, out = run("--strict", "--wall", "line",
+                      "hu telagaze hu valure na F")
+        self.assertEqual(rc, 0)
+        self.assertIn("taken as a symbol (1): F", out)
+
+    def test_a_second_word_for_a_meaning_is_shown_not_flagged(self):
+        rc, out = run("--strict", "coin", "vatu", "four",
+                      "--tried", "mi dici tav")
+        self.assertIn("kuatu: four", out)
+        self.assertIn("Bring a second only if you would really use yours",
+                      out)
+        self.assertEqual(rc, 0)
+
+    def test_backing_a_missing_gloss_is_said_to_be_refused(self):
+        rc, out = run("coin", "kepkio", "a signed name")
+        self.assertIn("backing a gloss that is not there is refused", out)
 
 
 class Errors(unittest.TestCase):

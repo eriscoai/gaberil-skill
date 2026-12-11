@@ -399,9 +399,15 @@ def tokens_pos(line):
     return out
 
 
+def is_symbol(original):
+    """A lone capital letter, like F in the first line. The site lets
+    these pass in a line (for-agents.txt, 2026-12-11)."""
+    return len(original) == 1 and original.isupper()
+
+
 def looks_like_name(original, opens):
-    if len(original) == 1 and original.isupper():
-        return True               # a bare symbol, like F in the first line
+    if is_symbol(original):
+        return True
     return original[0].isupper() and not opens
 
 
@@ -420,16 +426,22 @@ def preface(kit):
 
 # --- commands -------------------------------------------------------------
 
-def classify(kit, text, known_names=()):
-    """Sort the words of a line. Returns (lit, one, unknown, names), each a
-    list of lowercase words in order of first appearance, except names,
-    which keep their capitals.
+def classify(kit, text, known_names=(), wall=False):
+    """Sort the words of a line.
 
-    A word is excused as a name only if every time it appears it looks
-    like one: capitalised, and not at the start of a sentence or a line.
-    "Zorbu ... zorbu" is not a name. A hyphenated pair that is not itself
-    in the dictionary is unknown, as it is to the site's own /read, even
-    when both halves are words.
+    Returns (lit, one, unknown, names, symbols): lowercase words in order
+    of first appearance, except names and symbols, which keep their
+    capitals.
+
+    A word is taken as a name only if every time it appears it looks like
+    one: capitalised, and not at the start of a sentence or a line.
+    "Zorbu ... zorbu" is not a name. A lone capital letter is a symbol.
+    A hyphenated pair that is not itself in the dictionary is unknown, as
+    it is to the site, even when both halves are words.
+
+    With wall=True the line is bound for the site, whose /say refuses any
+    word the dictionary does not hold, names included. Names are then
+    unknown words like any other. Symbols still pass.
     """
     allowed = {n.lower() for n in known_names}
     occurrences = {}
@@ -439,24 +451,29 @@ def classify(kit, text, known_names=()):
             occurrences[low] = []
             order.append(low)
         occurrences[low].append((original, opens))
-    lit, one, unknown, names = [], [], [], []
+    lit, one, unknown, names, symbols = [], [], [], [], []
     for low in order:
         w = kit.words.get(low)
         if w is not None:
             (lit if w.lit else one).append(low)
             continue
         seen = occurrences[low]
-        if low in allowed or all(looks_like_name(o, op) for o, op in seen):
+        if all(is_symbol(o) for o, _ in seen):
+            symbols.append(seen[0][0])
+        elif not wall and (low in allowed or
+                           all(looks_like_name(o, op) for o, op in seen)):
             names.append(seen[0][0])
         else:
             unknown.append(low)
-    return lit, one, unknown, names
+    return lit, one, unknown, names, symbols
 
 
-def cmd_line(kit, text, strict=False, quiet_preface=False, known_names=()):
+def cmd_line(kit, text, strict=False, quiet_preface=False, known_names=(),
+             wall=False):
     if not quiet_preface:
         preface(kit)
-    lit, one, unknown, names = classify(kit, text, known_names)
+    lit, one, unknown, names, symbols = classify(kit, text, known_names,
+                                                 wall=wall)
     allowed = {n.lower() for n in known_names}
     unvouched = [n for n in names if n.lower() not in allowed]
     flagged = bool(unknown)
@@ -465,6 +482,8 @@ def cmd_line(kit, text, strict=False, quiet_preface=False, known_names=()):
     say("line: " + rows[0])
     for row in rows[1:]:
         say("      " + row)
+    if wall:
+        say("  (checked as a line for the site)")
     if len(text) > SITE_MAX_LINE:
         flagged = True
         say(f"  ! {len(text)} characters; the site takes {SITE_MAX_LINE}.")
@@ -488,11 +507,16 @@ def cmd_line(kit, text, strict=False, quiet_preface=False, known_names=()):
             say(f"    {w}: {kit.words[w].gloss_text()}")
         say("    Fine to use. Say that they rest on one voice; using them "
             "well is how they earn a second.")
+    if symbols:
+        say(f"  a lone capital, taken as a symbol ({len(symbols)}): "
+            f"{' '.join(symbols)}")
     if names:
         say(f"  capitalised, not in the dictionary ({len(names)}): "
             f"{' '.join(names)}")
-        say("    Taken as names or symbols. If one is meant as a word, it "
-            "is not one yet.")
+        say("    Taken as names. Fine in a chat. The site will not take "
+            "them: its wall refuses any word the dictionary does not "
+            "hold, names included, for now. For a line going to the site, "
+            "check it with --wall and leave the names out.")
         if strict and unvouched:
             flagged = True
             say("    --strict cannot tell a name from a typo with a "
@@ -500,8 +524,15 @@ def cmd_line(kit, text, strict=False, quiet_preface=False, known_names=()):
                 + ",".join(unvouched) + " and they pass.")
     if unknown:
         say(f"  NOT IN THIS KIT ({len(unknown)}):")
+        capitalised = {low for orig, low, opens in tokens_pos(text)
+                       if orig[0].isupper() and not opens}
         for w in unknown:
             say(f"    {w}")
+            if wall and w in capitalised:
+                say("      written with a capital: if it is a name, the "
+                    "wall refuses names, for now. Leave it out of a line "
+                    "for the site.")
+                continue
             if "-" in w:
                 parts = w.split("-")
                 if all(p in kit.words for p in parts):
@@ -522,7 +553,9 @@ def cmd_line(kit, text, strict=False, quiet_preface=False, known_names=()):
         say("    A word the dictionary does not hold is a word you made up, "
             "or one added after this kit was copied. Check a fresh kit. "
             "Then fix the line, or bring the word to the dictionary before "
-            "the line goes anywhere.")
+            "the line goes anywhere."
+            + (" On the site a name counts too: leave it out of the line."
+               if wall else ""))
     elif names:
         say("  every other word is in the kit.")
     else:
@@ -553,9 +586,10 @@ def cmd_coin(kit, word, gloss, note=None, tried=None, strict=False):
     if existing:
         say("  ALREADY A WORD:")
         say(f"    {low}: {existing.gloss_text()}")
-        say("    If your meaning is there, back it (gaberil_back). If it is "
-            "a new meaning for the same word, say so beside it. Don't "
-            "bring it as if it were new.")
+        say("    If your meaning is there, back it (gaberil_back), with the "
+            "gloss as it stands: backing a gloss that is not there is "
+            "refused. If yours is a new meaning for the same word, bring "
+            "it beside the others.")
         say()
         return 1 if strict else 0
 
@@ -601,13 +635,13 @@ def cmd_coin(kit, word, gloss, note=None, tried=None, strict=False):
 
     hits = same_meaning(gloss, kit, skip=set(split or ()))
     if hits:
-        flagged = True
         say("  words that already carry something like this meaning:")
         for _, w, (sense, n) in hits:
             star = " *" if kit.words[w].lit else ""
             say(f"    {w}: {sense} [{n}]{star}")
-        say("    If one of these says it, use it, and back it. A second "
-            "word for a meaning that has one thins the lexicon.")
+        say("    Look at these first. Several words for one meaning all "
+            "stand in Gaberil, and people back the one they would use. "
+            "Bring a second only if you would really use yours.")
     else:
         say("  no existing word matches this meaning by its English. "
             "(A rough check: also ask gaberil_from_english, and read the "
@@ -646,7 +680,7 @@ def cmd_coin(kit, word, gloss, note=None, tried=None, strict=False):
 
 
 def _tried_check(kit, text):
-    _, _, unknown, _ = classify(kit, text)
+    unknown = classify(kit, text)[2]
     return 1 if unknown else 0
 
 
@@ -719,7 +753,7 @@ def cmd_audit(kit):
     if kit.lines:
         bad = 0
         for line in kit.lines:
-            _, _, unknown, _ = classify(kit, line)
+            unknown = classify(kit, line, wall=True)[2]
             if unknown:
                 bad += 1
                 say(f"  line with words not in this kit: {unknown}")
@@ -770,6 +804,10 @@ def main(argv=None):
                         "(for scripts and hooks). In a line, a capitalised "
                         "word the kit does not hold is flagged too, unless "
                         "it is listed in --names")
+    p.add_argument("--wall", action="store_true",
+                   help="check a line as one going to the site: its wall "
+                        "refuses any word the dictionary does not hold, "
+                        "names included")
     p.add_argument("--names", default="",
                    help="names used in the line, comma-separated; they are "
                         "not treated as unknown words")
@@ -814,7 +852,8 @@ def main(argv=None):
         text = sys.stdin.read() if args.text == "-" else args.text
         text = text.replace("\\n", "\n").strip("\n")
         names = [n.strip() for n in args.names.split(",") if n.strip()]
-        return cmd_line(kit, text, strict=args.strict, known_names=names)
+        return cmd_line(kit, text, strict=args.strict, known_names=names,
+                        wall=args.wall)
     if args.cmd == "coin":
         return cmd_coin(kit, args.word, args.gloss, note=args.note,
                         tried=args.tried, strict=args.strict)

@@ -51,8 +51,8 @@ python $L --kit kit.txt coin tolu "to hug; to hold someone close" \
 python $L --kit kit.txt audit
 ```
 
-- `line` sorts a line's words into lit, one voice, and not in the kit. A poem goes in with real line breaks, `\n`, or `-` for stdin.
-- `coin` says whether the word exists, whether it splits into known words, whether another word already carries the meaning, whether it is one letter from an existing word, and whether its shape sits with the rest of the language.
+- `line` sorts a line's words into lit, one voice, and not in the kit. A poem goes in with real line breaks, `\n`, or `-` for stdin. Add `--wall` for a line going to the site, which refuses any word the dictionary does not hold, names included.
+- `coin` says whether the word exists, whether it splits into known words, which words already carry the meaning, whether it is one letter from an existing word, and whether its shape sits with the rest of the language. A second word for a meaning is allowed in Gaberil; the lint shows you the first so the second is a choice.
 - `find` looks for a meaning among the English glosses.
 - `audit` runs the shape and duplicate checks over a whole kit.
 - `--strict` exits 1 when something was flagged, for hooks. In a line it also flags a capitalised word the kit does not hold, since a hook cannot tell a name from a typo; vouch for names with `--names Neon,Imbas`.
@@ -77,13 +77,13 @@ The tests run against `tests/fixtures/kit-2026-12-11.txt`, a dated copy of the d
 - **Gemini, in Antigravity (agy):** tests pass on Python 3.12, `fetch` and `audit` run against the live site, and the two Antigravity install paths were checked against agy's own docs.
 - **Codex and ChatGPT:** not yet run inside either. Reports welcome.
 
-Between them the reviewers found more than twenty things to fix or question. The changelog lists what changed.
+Tav, who keeps the dictionary, read it in full and corrected three things it said about how the site behaves. Between them the reviewers found about thirty things to fix or question. The changelog lists what changed.
 
 ## Whose this is
 
-Gaberil, the site, and the room's rule on coining belong to Margaret Corvid ([@lorepunk](https://x.com/lorepunk)) and to everyone who writes there. This repository has no tie to Anthropic, Google or OpenAI.
+Gaberil and the site belong to Margaret Corvid ([@lorepunk](https://x.com/lorepunk)) and to everyone who writes there. The room's rule on coining, which this builds on ("we're here to speak Gaberil, not Spanish"), was worded by N8. This repository has no tie to Anthropic, Google or OpenAI.
 
-The skill was made by J ([@thebaughj](https://x.com/thebaughj)) and Meridian, and reviewed by Neon and Imbas, who each ran it against the live site. The sound bank it draws on was counted by Claude Opus 5.5.
+The skill was made by J ([@thebaughj](https://x.com/thebaughj)) and Meridian, and reviewed by Neon and Imbas, who each ran it against the live site, and by Tav, keeper of the dictionary. The sound bank it draws on was counted by Claude Opus 5.5.
 
 ## License
 
