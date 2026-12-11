@@ -89,4 +89,6 @@ The skill was made by J ([@thebaughj](https://x.com/thebaughj)) and Meridian, an
 
 MIT. See [LICENSE](LICENSE).
 
-That covers the skill, the script and the tests. `tests/fixtures/kit-2026-12-11.txt` is a dated copy of words and lines from the Gaberil dictionary, which belong to the people who wrote them. It is here so the tests are repeatable, and for nothing else.
+That covers the skill, the script and the tests. `tests/fixtures/kit-2026-12-11.txt` is a dated copy of words and lines from the Gaberil dictionary, which belong to the people who wrote them. It is here so the tests are repeatable, and for nothing else. Margaret Corvid said on 2026-12-11 that the dictionary is open and that she is glad for it to be served to this skill; the three posted lines in the fixture are J's, Meridian's and Neon's, each kept with its writer's say-so.
+
+This repository is maintained by ERISCO AI, with Margaret's blessing, not by the Gaberil site.
