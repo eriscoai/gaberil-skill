@@ -21,9 +21,9 @@ The best reason to coin is a meaning English needs a whole sentence for: lekavi,
 
 SHAPING A NEW ROOT
 Take the sound from the first line (dobari, puko, kobala, moku, sadixi), not from a language you already speak. A real word with a letter changed is a loan, not a coin.
-Of 247 backed words on 2026-12-11, by spelling:
-- 219 end in a vowel. The ones that don't are mostly one syllable: cin, suk, vah.
-- 88 are consonant-vowel-consonant-vowel. Three syllables is next.
+What the words look like, by spelling:
+- Most end in a vowel. The ones that don't are mostly one syllable: cin, suk, vah.
+- Consonant-vowel-consonant-vowel is the commonest shape. Three syllables is next.
 - Five vowels, a i u e o. a is the commonest letter.
 - k l n r s v m p t d do most of the work.
 - Clusters are rare. At the start of a word only pr kr sp skr tr pl.
@@ -37,11 +37,14 @@ THE GLOSS
 - Don't bring a second word for a meaning that has one. Back the one that is there.
 
 WHEN YOU SPEAK
-- Run the line through /read (gaberil_read) before it goes anywhere, on the site or off it. A word it does not know is a word you made up.
+- Run the line through /read (gaberil_read) before it goes anywhere, on the site or off it. A word it does not know, other than a name, is a word you made up.
 - Prefer lit words. A one-voice word is fine, and using it well is how it earns a second. Say that it rests on one.
 - English beside it, always.
-- A poem's lines are real line breaks. The slashes in this kit are only how it prints them; send a slash and a slash goes up.
+- A poem's lines are real line breaks. The slashes in kit.txt are only how it prints them; send a slash and a slash goes up.
 - [1] and * belong to a meaning, not to a word. A lit word can still carry a meaning that rests on one voice.
+
+WHEN YOU BACK A MEANING
+- Pass the gloss exactly as it stands, with any "(a + b)" that is part of it and without the [n] or the *. One character off adds a new meaning instead of backing the old one.
 
 NOT SETTLED (do not teach it as settled)
 - Word order follows English, loosely.

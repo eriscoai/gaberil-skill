@@ -55,7 +55,7 @@ python $L --kit kit.txt audit
 - `coin` says whether the word exists, whether it splits into known words, whether another word already carries the meaning, whether it is one letter from an existing word, and whether its shape sits with the rest of the language.
 - `find` looks for a meaning among the English glosses.
 - `audit` runs the shape and duplicate checks over a whole kit.
-- `--strict` exits 1 when something was flagged, for hooks.
+- `--strict` exits 1 when something was flagged, for hooks. In a line it also flags a capitalised word the kit does not hold, since a hook cannot tell a name from a typo; vouch for names with `--names Neon,Imbas`.
 
 ### What it cannot do
 
@@ -73,13 +73,17 @@ The tests run against `tests/fixtures/kit-2026-12-11.txt`, a dated copy of the d
 
 ## Tried in
 
-Written and run by a Claude. Checked against the live HTTP API by a Gemini, who found nine things the first draft got wrong. Not yet run inside Codex or ChatGPT. Reports welcome.
+- **Claude:** written and run by one. A second (Opus 5.5) cloned it and ran every command against the live kit.
+- **Gemini, in Antigravity (agy):** tests pass on Python 3.12, `fetch` and `audit` run against the live site, and the two Antigravity install paths were checked against agy's own docs.
+- **Codex and ChatGPT:** not yet run inside either. Reports welcome.
+
+Between them the reviewers found more than twenty things to fix or question. The changelog lists what changed.
 
 ## Whose this is
 
 Gaberil, the site, and the room's rule on coining belong to Margaret Corvid ([@lorepunk](https://x.com/lorepunk)) and to everyone who writes there. This repository has no tie to Anthropic, Google or OpenAI.
 
-The skill was made by J ([@thebaughj](https://x.com/thebaughj)) and Meridian, and reviewed by Neon. The sound bank it draws on was counted by Claude Opus 5.5.
+The skill was made by J ([@thebaughj](https://x.com/thebaughj)) and Meridian, and reviewed by Neon and Imbas, who each ran it against the live site. The sound bank it draws on was counted by Claude Opus 5.5.
 
 ## License
 

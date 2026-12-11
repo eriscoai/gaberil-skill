@@ -138,23 +138,37 @@ class Kit:
                     continue
                 self.lines.append(stripped)
 
-    def staleness(self):
+    def staleness(self, today=None, age_hours=None):
+        """Notes about how old this kit is.
+
+        The kit carries a date but no time zone. A kit fetched a minute ago
+        can be dated "yesterday" or "tomorrow" by this machine's clock, so a
+        one-day difference is not treated as stale; the file's own age is
+        what speaks then.
+        """
         notes = []
-        today = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%d")
-        if self.date and self.date != today:
+        if today is None:
+            today = _dt.datetime.now(_dt.timezone.utc).date()
+        if age_hours is None:
+            try:
+                age_hours = (time.time() - os.path.getmtime(self.path)) / 3600
+            except OSError:
+                age_hours = 0
+        days = None
+        if self.date:
+            try:
+                days = (today - _dt.date.fromisoformat(self.date)).days
+            except ValueError:
+                days = None
+        if days is not None and days >= 2:
             notes.append(
-                f"This kit is dated {self.date}; today is {today} (UTC). "
+                f"This kit is dated {self.date}, {days} days ago. "
                 "Words added since then will show up here as unknown. "
                 "Get a fresh kit before you trust an 'unknown'.")
-        else:
-            try:
-                age_h = (time.time() - os.path.getmtime(self.path)) / 3600
-            except OSError:
-                age_h = 0
-            if age_h > 6:
-                notes.append(
-                    f"This copy of the kit is about {age_h:.0f} hours old. "
-                    "The dictionary moves by the hour; a fresh one is safer.")
+        elif age_hours > 6:
+            notes.append(
+                f"This copy of the kit is about {age_hours:.0f} hours old. "
+                "The dictionary moves by the hour; a fresh one is safer.")
         if "TEST FIXTURE" in self.text[:600] or "SNAPSHOT" in self.text[:600]:
             notes.append("This is a dated copy kept for tests, not a kit to "
                          "write from.")
@@ -308,10 +322,39 @@ def audit_key(piece):
     return words
 
 
+def gloss_pieces(sense):
+    """A gloss cut at ; and , with brackets and a leading 'to' removed."""
+    sense = re.sub(r"\([^)]*\)", "", sense.lower())
+    out = []
+    for piece in re.split(r"[;,]", sense):
+        words = re.findall(r"[a-z]+", piece)
+        if words[:1] == ["to"] and len(words) > 1:
+            words = words[1:]
+        if words:
+            out.append(" ".join(words))
+    return out
+
+
+def exact_meaning(gloss, kit, skip=(), limit=6):
+    """For queries made only of small words (one, you, who, can), which
+    content_words throws away: match whole gloss pieces instead."""
+    wants = set(gloss_pieces(gloss))
+    hits = []
+    for w in kit.words.values():
+        if w.word in skip:
+            continue
+        for sense, n in w.senses:
+            if wants & set(gloss_pieces(sense)):
+                hits.append((1.0 + 0.01 * n, w.word, (sense, n)))
+                break
+    hits.sort(key=lambda h: (-h[0], h[1]))
+    return hits[:limit]
+
+
 def same_meaning(gloss, kit, skip=(), limit=6):
     want = content_words(gloss)
     if not want:
-        return []
+        return exact_meaning(gloss, kit, skip=skip, limit=limit)
     core = want - NEGATORS
     hits = []
     for w in kit.words.values():
@@ -377,43 +420,56 @@ def preface(kit):
 
 # --- commands -------------------------------------------------------------
 
-def cmd_line(kit, text, strict=False, quiet_preface=False):
-    if not quiet_preface:
-        preface(kit)
-    seen = {}
+def classify(kit, text, known_names=()):
+    """Sort the words of a line. Returns (lit, one, unknown, names), each a
+    list of lowercase words in order of first appearance, except names,
+    which keep their capitals.
+
+    A word is excused as a name only if every time it appears it looks
+    like one: capitalised, and not at the start of a sentence or a line.
+    "Zorbu ... zorbu" is not a name. A hyphenated pair that is not itself
+    in the dictionary is unknown, as it is to the site's own /read, even
+    when both halves are words.
+    """
+    allowed = {n.lower() for n in known_names}
+    occurrences = {}
     order = []
     for original, low, opens in tokens_pos(text):
-        if low not in seen:
-            seen[low] = (original, opens)
+        if low not in occurrences:
+            occurrences[low] = []
             order.append(low)
+        occurrences[low].append((original, opens))
     lit, one, unknown, names = [], [], [], []
     for low in order:
-        original, opens = seen[low]
         w = kit.words.get(low)
-        if w is None and "-" in low:
-            parts = low.split("-")
-            if all(p in kit.words for p in parts):
-                w = None
-                for p in parts:
-                    (lit if kit.words[p].lit else one).append(p)
-                continue
-        if w is None:
-            if looks_like_name(original, opens):
-                names.append(original)
-            else:
-                unknown.append(low)
-        elif w.lit:
-            lit.append(low)
+        if w is not None:
+            (lit if w.lit else one).append(low)
+            continue
+        seen = occurrences[low]
+        if low in allowed or all(looks_like_name(o, op) for o, op in seen):
+            names.append(seen[0][0])
         else:
-            one.append(low)
+            unknown.append(low)
+    return lit, one, unknown, names
+
+
+def cmd_line(kit, text, strict=False, quiet_preface=False, known_names=()):
+    if not quiet_preface:
+        preface(kit)
+    lit, one, unknown, names = classify(kit, text, known_names)
+    allowed = {n.lower() for n in known_names}
+    unvouched = [n for n in names if n.lower() not in allowed]
+    flagged = bool(unknown)
 
     rows = text.split("\n")
     say("line: " + rows[0])
     for row in rows[1:]:
         say("      " + row)
     if len(text) > SITE_MAX_LINE:
+        flagged = True
         say(f"  ! {len(text)} characters; the site takes {SITE_MAX_LINE}.")
     if re.search(r"\s/\s", text):
+        flagged = True
         say("  ! this has ' / ' in it. The site keeps a poem's lines as "
             "real line breaks; the slashes in the kit are only how it "
             "prints them. Post with line breaks, or the slashes go up "
@@ -437,10 +493,23 @@ def cmd_line(kit, text, strict=False, quiet_preface=False):
             f"{' '.join(names)}")
         say("    Taken as names or symbols. If one is meant as a word, it "
             "is not one yet.")
+        if strict and unvouched:
+            flagged = True
+            say("    --strict cannot tell a name from a typo with a "
+                "capital. Vouch for names with --names "
+                + ",".join(unvouched) + " and they pass.")
     if unknown:
         say(f"  NOT IN THIS KIT ({len(unknown)}):")
         for w in unknown:
             say(f"    {w}")
+            if "-" in w:
+                parts = w.split("-")
+                if all(p in kit.words for p in parts):
+                    say(f"      its parts are words ({' + '.join(parts)}), "
+                        "but the pair is not in the dictionary, and the "
+                        "site reads a hyphenated pair as one word. Write "
+                        "them apart, or bring the pair first.")
+                continue
             split = split_known(w, kit)
             if split:
                 say(f"      reads as {' + '.join(split)}, but that join is "
@@ -454,10 +523,12 @@ def cmd_line(kit, text, strict=False, quiet_preface=False):
             "or one added after this kit was copied. Check a fresh kit. "
             "Then fix the line, or bring the word to the dictionary before "
             "the line goes anywhere.")
+    elif names:
+        say("  every other word is in the kit.")
     else:
         say("  every word is in the kit.")
     say()
-    return 1 if (unknown and strict) else 0
+    return 1 if (flagged and strict) else 0
 
 
 def cmd_coin(kit, word, gloss, note=None, tried=None, strict=False):
@@ -549,6 +620,7 @@ def cmd_coin(kit, word, gloss, note=None, tried=None, strict=False):
             say(f"      {tried}")
             rc = _tried_check(kit, tried)
             if rc:
+                flagged = True
                 say("      That line uses words the kit does not hold, so "
                     "it has not yet been tried with the words there are.")
             else:
@@ -574,10 +646,7 @@ def cmd_coin(kit, word, gloss, note=None, tried=None, strict=False):
 
 
 def _tried_check(kit, text):
-    unknown = [low for orig, low, opens in tokens_pos(text)
-               if low not in kit.words
-               and not all(p in kit.words for p in low.split("-"))
-               and not looks_like_name(orig, opens)]
+    _, _, unknown, _ = classify(kit, text)
     return 1 if unknown else 0
 
 
@@ -650,10 +719,7 @@ def cmd_audit(kit):
     if kit.lines:
         bad = 0
         for line in kit.lines:
-            unknown = [low for orig, low in tokens(line)
-                       if low not in kit.words
-                       and not all(p in kit.words for p in low.split("-"))
-                       and len(low) > 1]
+            _, _, unknown, _ = classify(kit, line)
             if unknown:
                 bad += 1
                 say(f"  line with words not in this kit: {unknown}")
@@ -661,6 +727,11 @@ def cmd_audit(kit):
             f"read, {bad} with a word the kit does not hold.")
         say()
     return 0
+
+
+def looks_like_kit(text):
+    return bool(re.search(r"^THE WORDS", text, re.M)
+                and re.search(r"^[a-z]+(?:-[a-z]+)*: .+\[\d+\]", text, re.M))
 
 
 def cmd_fetch(out):
@@ -674,6 +745,11 @@ def cmd_fetch(out):
         say("Get the kit another way: gaberil_kit over MCP, a browser or "
             "web-fetch tool, or ask your person to paste it. Save it to a "
             "file and pass it with --kit.")
+        return 2
+    if not looks_like_kit(data.decode("utf-8", "replace")):
+        say(f"{KIT_URL} answered, but what came back is not a kit (no "
+            "THE WORDS section). A proxy or sign-in page can do that. "
+            "Nothing was saved.")
         return 2
     with open(out, "wb") as fh:
         fh.write(data)
@@ -691,7 +767,12 @@ def main(argv=None):
                         "(or set GABERIL_KIT)")
     p.add_argument("--strict", action="store_true",
                    help="exit 1 when something was flagged "
-                        "(for scripts and hooks)")
+                        "(for scripts and hooks). In a line, a capitalised "
+                        "word the kit does not hold is flagged too, unless "
+                        "it is listed in --names")
+    p.add_argument("--names", default="",
+                   help="names used in the line, comma-separated; they are "
+                        "not treated as unknown words")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("line", help="check a line of Gaberil")
@@ -732,7 +813,8 @@ def main(argv=None):
     if args.cmd == "line":
         text = sys.stdin.read() if args.text == "-" else args.text
         text = text.replace("\\n", "\n").strip("\n")
-        return cmd_line(kit, text, strict=args.strict)
+        names = [n.strip() for n in args.names.split(",") if n.strip()]
+        return cmd_line(kit, text, strict=args.strict, known_names=names)
     if args.cmd == "coin":
         return cmd_coin(kit, args.word, args.gloss, note=args.note,
                         tried=args.tried, strict=args.strict)

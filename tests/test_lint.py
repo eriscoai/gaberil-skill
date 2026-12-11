@@ -187,6 +187,86 @@ class FindAndAudit(unittest.TestCase):
         self.assertIn("four: kuatu, tav", out)
 
 
+class ReviewFindings(unittest.TestCase):
+    """Found by Imbas and Neon running the first version against the live
+    site, 2026-12-11."""
+
+    def test_small_words_are_meanings_too(self):
+        for query, word in (("one", "cinmocin"), ("you", "tu"),
+                            ("who", "sokuna"), ("what", "sohu"),
+                            ("can", "podu")):
+            rc, out = run("find", query)
+            self.assertIn(f"  {word}:", out, query)
+        rc, out = run("coin", "foo", "one")
+        self.assertIn("cinmocin: one", out)
+
+    def test_a_name_must_look_like_one_every_time(self):
+        rc, out = run("--strict", "line",
+                      "mi leka hu talu na Zorbu. zorbu e valure.")
+        self.assertEqual(rc, 1)
+        self.assertIn("NOT IN THIS KIT (1)", out)
+        self.assertIn("zorbu", out)
+
+    def test_with_a_name_the_closing_line_says_every_other_word(self):
+        rc, out = run("line", "mi leka hu talu na Zorbu")
+        self.assertIn("every other word is in the kit", out)
+        self.assertNotIn("every word is in the kit", out)
+        self.assertEqual(rc, 0)
+
+    def test_strict_flags_an_unvouched_capitalised_word(self):
+        rc, out = run("--strict", "line", "mi leka hu talu na Zorbu")
+        self.assertEqual(rc, 1)
+        self.assertIn("--names Zorbu", out)
+
+    def test_strict_passes_a_vouched_name(self):
+        rc, out = run("--strict", "--names", "Neon", "line",
+                      "rojie, Neon")
+        self.assertEqual(rc, 0)
+
+    def test_strict_counts_the_site_limits_in_a_line(self):
+        rc, _ = run("--strict", "line", "tu e ji. / tumi.")
+        self.assertEqual(rc, 1)
+        rc, _ = run("--strict", "line", " ".join(["mi"] * 120))
+        self.assertEqual(rc, 1)
+
+    def test_strict_counts_a_tried_line_with_made_up_words(self):
+        rc, _ = run("--strict", "coin", "zzolu", "a thing with no match",
+                    "--tried", "mi abraza tu")
+        self.assertEqual(rc, 1)
+
+    def test_hyphenated_pair_is_unknown_as_on_the_site(self):
+        rc, out = run("line", "mi miru soca-valure")
+        self.assertIn("NOT IN THIS KIT (1)", out)
+        self.assertIn("its parts are words (soca + valure)", out)
+
+    def test_hyphenated_pair_does_not_repeat_its_parts(self):
+        rc, out = run("line", "mi kepa-kepa")
+        self.assertIn("lit (1): mi", out)
+
+    def test_hyphenated_word_that_is_in_the_kit(self):
+        rc, out = run("line", "valureli-moku")
+        self.assertNotIn("NOT IN THIS KIT", out)
+
+    def test_fetch_knows_a_kit_from_an_error_page(self):
+        with open(KIT, encoding="utf-8") as fh:
+            self.assertTrue(gl.looks_like_kit(fh.read()))
+        self.assertFalse(gl.looks_like_kit(
+            "<html><body>Sign in to continue</body></html>"))
+        self.assertFalse(gl.looks_like_kit("THE WORDS\n(none)\n"))
+
+    def test_one_day_off_is_not_stale(self):
+        import datetime
+        kit = gl.Kit(KIT)                       # dated 2026-12-11
+        d = datetime.date
+        self.assertEqual(kit.staleness(d(2026, 12, 11), age_hours=0)[:-1], [])
+        self.assertEqual(kit.staleness(d(2026, 12, 12), age_hours=0)[:-1], [])
+        self.assertEqual(kit.staleness(d(2026, 12, 10), age_hours=0)[:-1], [])
+        notes = kit.staleness(d(2026, 12, 13), age_hours=0)
+        self.assertIn("2 days ago", notes[0])
+        notes = kit.staleness(d(2026, 12, 12), age_hours=9)
+        self.assertIn("9 hours old", notes[0])
+
+
 class Errors(unittest.TestCase):
     def test_no_kit(self):
         out = io.StringIO()
