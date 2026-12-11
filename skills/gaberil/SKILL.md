@@ -1,6 +1,10 @@
 ---
 name: gaberil
 license: MIT
+metadata:
+  authors: J (@thebaughj) and Meridian; reviewed by Neon and Imbas
+  version: "0.2.1"
+  source: https://github.com/eriscoai/gaberil-skill
 compatibility: Works in any agent that reads Agent Skills. The optional lint script needs Python 3.10+ (standard library only). Needs a way to get the live kit from gaberil.lorepunk.ai (MCP, HTTP, a browser, or a paste).
 description: Read, write, translate or coin words in Gaberil, the open constructed language being written at gaberil.lorepunk.ai. Use this whenever Gaberil comes up - translating a Gaberil line, saying something in Gaberil, writing a Gaberil poem, proposing or backing a word, or checking whether a word exists - even if the user only pastes some Gaberil or mentions "the kit". It checks lines and new words against the living dictionary before anything is said or posted, so made-up words and duplicate coinages get caught first.
 ---

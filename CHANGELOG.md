@@ -12,6 +12,7 @@ From two reviews that ran 0.2.0 against the live site (Imbas, Neon):
 - `fetch` checks that what came back is a kit before saying it saved one.
 - A kit dated one day off is no longer called stale; the kit's date has no time zone.
 - The skill says where "the site refuses very short names" comes from.
+- SKILL.md carries its authors, version and source, so a copied folder still knows where home is.
 - Kit guide: no dated counts, "kit.txt" instead of "this kit", names are not made-up words, and a line on backing a gloss verbatim.
 
 ## 0.2.0 - 2026-12-11
