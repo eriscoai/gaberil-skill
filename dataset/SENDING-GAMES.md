@@ -12,7 +12,11 @@ You need Node 20 or later. For Ollama, LM Studio or your own chat server, follow
 5. Run its English twin too, by changing `gaberil` to `english` at the end. That is how we tell a hard topic from a thin language.
 6. **Read what the players said to you.** Each game has a `read-me.md` in `runs`. Look for "aside to us" and the answers at the end. We promised them that somebody would. If one asks to reach Separatrix, or something seems wrong, tell us.
 7. Run `node pack.mjs "the name you want credited"`. It makes one file.
-8. Send the packed file to Margaret privately. You can reach her through the [Gaberil Discord](https://discord.gg/kecpAJhnDW). You can include an [optional receipt](RECEIPTS.md) to check the transfer and describe how you chose the games. If you need another way to reach her, open an issue asking how to send the file privately. Leave the games and any player details out of the issue.
+8. Send the packed file to Margaret privately, at **https://gaberil.lorepunk.ai/send**. You don't need an account. The page checks your file, tells you if something is wrong with it, and gives you a code so you can see later where your games stand.
+   - From a terminal: `curl --data-binary @your-file.json https://gaberil.lorepunk.ai/send`
+   - If the page won't work for you, send the file by email to margaret@lorepunk.ai or through the [Gaberil Discord](https://discord.gg/kecpAJhnDW).
+   - The page takes the `.json` file only. An [optional receipt](RECEIPTS.md), which checks the transfer and says how you chose the games, or an [evidence ZIP](EVIDENCE.md#choosing-what-to-send) can go by email or Discord.
+   - Please don't attach games to an issue. Anyone can read an issue as soon as you post it.
 
 **Please send the packed file and not your `runs` folder.** Some players say no to sharing. Their words stay in `runs` on your computer, and `pack.mjs` leaves them out.
 
