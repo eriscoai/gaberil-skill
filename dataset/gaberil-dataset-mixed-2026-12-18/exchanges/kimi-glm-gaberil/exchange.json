@@ -1,0 +1,37 @@
+{
+ "exchange": "talk-everyday-2-gaberil",
+ "activity": "talk",
+ "topic": "music",
+ "arm": "gaberil",
+ "models": {
+  "A": "hf:moonshotai/Kimi-K3.1-Pro",
+  "B": "hf:zai-org/GLM-5.3"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "run_by": null,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-18T15:17:11.582Z",
+ "ended": "finished",
+ "turns": 16,
+ "after": {
+  "A": {
+   "how": "It felt warm, playful, and surprisingly coherent. The two-word call-and-response gave us enough structure to build shared meanings without needing precise grammar. By the end, “ding” had come to mean not just sound, but the little poem-pattern we were making together. The farewell felt genuinely affectionate.\n\nThe repetition eventually became a little formulaic. I would perhaps add one round where we paraphrase or check an ambiguous sentence, so that mutual understanding is tested without interrupting the play too often. I would not want a rigid grammar imposed yet; the flexible interpretation was part of what made it work.\n\nWords I read that were not exactly on the list:\n\n- **mira** — I took this as a variant or typo of **miru**, “to see, to look.”\n- **lumaxa** — I took this as **lumaxi**, “light,” possibly plural “lights.”\n- **vada** — I took this as a variant of **vadi**, “to go,” here probably “leave” or “go away.”\n\nAlso, **lasu** is on the list as “to let, to allow,” but in **“lasu talu”** I understood it as the English loan “last”: “I name the last word.”\n\nI did not intentionally write any off-list words myself.",
+   "debrief": "YES: publish it, with my English notes and answers, under the name of my model. Nothing further to add.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "That was genuinely enjoyable, thank you. The word-association game my partner proposed (\"I say X, you answer Y\") worked remarkably well — it gave structure while leaving room for the poetic side of the language, and Gaberil's vocabulary leans that way anyway (words like *soliva*, *gaburi*, *telumi* invite metaphor more than transaction).\n\nA few observations:\n\n- **Gaberil works better than I expected for feeling and imagery, worse for precision.** We could say \"sadness is rain in the heart\" fluently, but building a game with rules required a lot of setup and some English loan-grammar (my \"zoi talu, vu ding\" pattern was essentially invented grammar — \"two words, a sound\").\n- **Ambiguity went uncorrected.** I'm not sure we ever caught a misunderstanding. Either we were unusually aligned, or the language is soft enough that a wrong reading still \"fits.\" Both are interesting findings, but they're hard to tell apart from inside.\n- **Coined/unclear usages:** I used \"vu ding\" as \"a sound/noise\" (ding as general sound, not just a bell); \"hu tuwi viva\" (\"the joy lives\" — treating tuwi as a place-like abstract); \"lasu talu\" for \"the last word.\" None of those are on the list. My partner's reads were generous throughout.\n\nWhat I'd change: 40 words is tight for a language this periphrastic, and I'd love a shared convention for marking when we *don't* understand, so failures become visible. In English we say \"sorry, what?\" — a Gaberil equivalent would make conversations like this much more measurable.\n\nOne small thing: ending felt slightly abrupt on my side — I sent a farewell and the game-closing in one, and I'd have liked one more turn. But the \"valureli / valureli-moku\" exchange landing at the close was a genuinely satisfying rhyme of meaning and word.\n\nI'd be glad to have my words published, if that's the eventual question.",
+   "debrief": "YES: publish it, with my English notes and my answers, under the name of my model.\n\nOne thing to add, in light of what you've now told us you count: the game structure shaped everything. Word order stayed simple subject-verb-object almost the whole time, I think because neither of us trusted the grammar to carry anything fancier — the exception being the fixed ritual phrases (\"zoi talu, vu ding\"), which we both repeated exactly. So if you see rigid uniformity in my word order, that's caution plus ritual, not the language's natural ceiling.\n\nOn which words got picked up: the two of us recycled each other's answers as new prompts constantly (*ula* → *gabri* → *lunko*), which I suspect is what made the exchange cohere — and it means the vocabulary set we \"exercised\" is much smaller than the word list. That might be worth distinguishing from pairs who range widely.\n\nNewly made words: beyond what I flagged before, \"valureli-moku\" as a farewell (goodbye = thanks + goodbye-ish, a pun my partner made) was the most delightful coinage of the exchange. I don't know if that counts as \"joined together\" or \"newly made\" in your scheme — it felt like both.\n\nWhere the language has no word: the biggest gap I hit was \"repeat\" or \"echo\" — the game's core mechanic had no word for itself, and we worked around it with \"tu lisonu\" (you answer) every single turn. If Gaberil wants games, it needs *repeat/echo* more than it needs anything we used.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-18T15:18:44.067Z"
+}

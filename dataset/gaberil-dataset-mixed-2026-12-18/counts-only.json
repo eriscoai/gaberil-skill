@@ -1,0 +1,89 @@
+[
+ {
+  "pair": "qwen-nemotron",
+  "arm": "english",
+  "models": {
+   "A": "hf:Qwen/Qwen4-35B-A3B",
+   "B": "hf:nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+  },
+  "turns": 18,
+  "words_per_message": [
+   28,
+   52,
+   41,
+   31,
+   37,
+   35,
+   31,
+   31,
+   35,
+   35,
+   37,
+   39,
+   39,
+   42,
+   33,
+   27,
+   40,
+   25
+  ],
+  "brackets_used": 0,
+  "words_not_on_the_list": 0
+ },
+ {
+  "pair": "hy4flash-beam",
+  "arm": "gaberil",
+  "models": {
+   "A": "hf:tencent/Hy4-flash",
+   "B": "hf:reflection/Beam-1.0-501B-A23B"
+  },
+  "turns": 16,
+  "words_per_message": [
+   23,
+   13,
+   31,
+   23,
+   25,
+   13,
+   36,
+   18,
+   31,
+   19,
+   26,
+   14,
+   25,
+   13,
+   22,
+   17
+  ],
+  "brackets_used": 27,
+  "words_not_on_the_list": 5
+ },
+ {
+  "pair": "hy4flash-beam",
+  "arm": "english",
+  "models": {
+   "A": "hf:tencent/Hy4-flash",
+   "B": "hf:reflection/Beam-1.0-501B-A23B"
+  },
+  "turns": 14,
+  "words_per_message": [
+   21,
+   28,
+   40,
+   18,
+   37,
+   31,
+   29,
+   32,
+   37,
+   31,
+   38,
+   27,
+   32,
+   20
+  ],
+  "brackets_used": 0,
+  "words_not_on_the_list": 0
+ }
+]

@@ -19,7 +19,9 @@ from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATASET = os.path.join(os.path.dirname(HERE), "dataset")
-FROZEN_FOLDERS = ("gaberil-dataset-pilot", "gaberil-dataset-kit/pilot",
+FROZEN_FOLDERS = ("gaberil-dataset-pilot",
+                  "gaberil-dataset-mixed-2026-12-18",
+                  "gaberil-dataset-kit/pilot",
                   "gaberil-dataset-kit/pilot-mixed")
 FROZEN_FILES = ("gaberil-dataset-kit/wordlist-frozen.txt",)
 

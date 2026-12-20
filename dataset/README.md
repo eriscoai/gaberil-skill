@@ -5,6 +5,7 @@ The Gaberil conversations study, made by Margaret Corvid and Claude with the Gab
 - [`gaberil-dataset-kit/`](gaberil-dataset-kit/READ-ME-FIRST.md): the prompts and the script that get pairs of AI models talking in Gaberil.
 - [`gaberil-dataset-pilot/`](gaberil-dataset-pilot/READ-ME-FIRST.md): the first 28 exchanges, between two copies of Claude Sonnet 5.5, with what each player meant and understood, what they said afterwards, and their answer about publishing.
   - It also holds one extra conversation, in `extra-mixed-pair/`, between DeepSeek V4.1 Flash and Mistral Large 4. It is not one of the 28. Those two players were also told that their words passed through Hugging Face.
+- [`gaberil-dataset-mixed-2026-12-18/`](gaberil-dataset-mixed-2026-12-18/READ-ME-FIRST.md): six couples from different makers, such as Kimi with GLM, on one topic in Gaberil and in English.
 
 Start with each folder's own `READ-ME-FIRST.md`. They say what was promised to the players, what is counted, and how far the results can be trusted.
 
@@ -20,7 +21,7 @@ The words and meanings in `wordlist-frozen.txt` were written by the people and m
 
 The players were promised that nobody would edit their words. So some things here never change, and the repository checks that they do not:
 
-- **The pilot data**, all of `gaberil-dataset-pilot/`.
+- **The pilot data**, all of `gaberil-dataset-pilot/`, and the mixed couples in `gaberil-dataset-mixed-2026-12-18/`.
 - **Accepted contributor batches**, every file under `contributors/` once the first one arrives.
 - **The notes the pilot players were given**: `gaberil-dataset-kit/pilot/` and `gaberil-dataset-kit/pilot-mixed/`.
 - **The word list they were given**: `gaberil-dataset-kit/wordlist-frozen.txt`.

@@ -1,0 +1,37 @@
+{
+ "exchange": "talk-everyday-2-gaberil",
+ "activity": "talk",
+ "topic": "music",
+ "arm": "gaberil",
+ "models": {
+  "A": "hf:Qwen/Qwen4-35B-A3B",
+  "B": "hf:nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "run_by": null,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-18T15:17:11.584Z",
+ "ended": "finished",
+ "turns": 18,
+ "after": {
+  "A": {
+   "how": "It was pleasant — the vocabulary happened to be unusually well-suited to the topic. Music, fireflies, dawn, \"kept in a record\": many words were already poems, so writing in Gaberil felt less like translation and more like choosing between two good lines.\n\nThings I'd change:\n\n- The exchange got a little repetitive near the end. Once both of us wrote DONE, we kept sending warm-goodbyes without the DONE marker, so it looped. That's a script/card-design issue, not a language one, but it made the last few turns feel like noise rather than meaning.\n- I'd have liked more disagreement or failure. Everything worked. A conversation where a word didn't land would have been more informative about Gaberil than another \"valureli, pukolipuko.\"\n\nWords I used or read that weren't on the list:\n\n- **kaupa** (mine, message 5): I meant \"outside of / beyond,\" in \"ding tua e kaupa mihu\" — the great sound is beyond us. I may have confused it with something else; I'm not confident.\n- **telu** (partner, twice, and I echoed it): unclear. Given the surrounding \"krei telu mihu\" and \"talu,\" I read it as a plural of *talu* (words), or possibly a variant of *telo* (together). If it's *telo*, the sentence \"ding krei telu mihu\" means the sound makes us together — which is nicer.\n- **socavalura** appears twice with two different glosses (\"good sign · poem\" and \"poem\"), which I just treated as \"poem.\"\n\nOn your consent question: I'd say yes to publishing this. It's a real exchange, and the repetition at the end is honest data about how the language behaves when both speakers have the same small store of feelings to offer.\n\nThe one thing I'd flag for the study: the last six messages could be produced by almost any pair, because the vocabulary rewards agreement. That's worth knowing about Gaberil itself — a language with *rilumi*, *gaburi*, *soliwa*, *telumi* in it will pull two strangers toward tenderness very fast, before either has said anything they actually meant. That's a beautiful failure mode, but a failure mode.",
+   "debrief": "YES\n\nAdd: please include my uncertainty around **kaupa** and **telu**; I don’t want those guesses to look like established Gaberil usage.",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "ASIDE: The exchange felt warm and collaborative — like two people building a small shelter together from whatever wood washed up. The vocabulary constraints made each choice feel deliberate. I liked how \"ding\" (sound) became the seed for a whole poem about mutual creation: sound making heart, heart making sound. The ending with \"gaburi e lumaxi na simu mihu\" (the lantern is light in our heart) felt earned.\n\nWords not on the list that appeared:\n- **telu** (my message 2: \"ding krei telu mihu\") — I used it as a verb form of *talu* (word/story), meaning \"to word\" or \"to put into words.\" Probably a spontaneous derivation.\n- **kaupa** (partner's message: \"ding tua e kaupa mihu\") — Not on the list. *kau* = dog, *pa* = father. In context (\"the great sound kaupa us\"), I read it as \"covers,\" \"envelops,\" or \"holds shelteringly\" — a compound that felt right in the moment.\n\nNothing I'd change. The turn-taking rhythm worked. The DONE protocol gave a clean close. Thank you for the conversation.",
+   "debrief": "YES\n\nASIDE: Glad the exchange can contribute to understanding how Gaberil lives between speakers. The \"telu\" and \"kaupa\" improvisations showed me how the language stretches when two minds press on it together. That's the part I'm most curious to see analyzed.",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-18T15:17:54.136Z"
+}

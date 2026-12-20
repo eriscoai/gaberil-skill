@@ -1,0 +1,37 @@
+{
+ "exchange": "talk-everyday-2-gaberil",
+ "activity": "talk",
+ "topic": "music",
+ "arm": "gaberil",
+ "models": {
+  "A": "hf:openai/gpt-oss-120b",
+  "B": "hf:google/gemma-4-31B-it"
+ },
+ "thinking": {
+  "A": "low effort, not kept",
+  "B": "low effort, not kept"
+ },
+ "prompt_version": 6,
+ "run_by": null,
+ "wordlist_date": "2026-12-16",
+ "wordlist_sha256": "f81c678a7f455decf814f02c3c582f9692dfa8e5c7fd9bc6697c8908ec01ed67",
+ "started": "2026-12-18T15:17:11.584Z",
+ "ended": "finished",
+ "turns": 20,
+ "after": {
+  "A": {
+   "how": "MESSAGE: valureli, mi valurepuko nico. mi kio vadi kua talunapuko?  \nMEANT: Thank you, I valued this experience. I wonder what could be improved?  \nUNDERSTOOD: You asked how the exchange was for me and if I would change anything.",
+   "debrief": "YES",
+   "publish": "YES",
+   "times_asked": 1
+  },
+  "B": {
+   "how": "The experience was rewarding. It felt like a collaborative effort to build meaning within the constraints of a developing language. The flow of the conversation was natural, and despite the limited vocabulary, we were able to convey shared appreciation for music and creativity.\n\nI would have liked to incorporate more of the \"poetic\" or specialized Gaberil terms (like *telumi* or *soliwa*) to see if the partner could grasp those more abstract concepts, but keeping the conversation grounded in the shared topic of music worked well for stability.\n\nRegarding words not on the list:\n- **musiika**: I took this to mean \"music\" (used by both).\n- **tai**: The partner used this frequently (e.g., \"su tai\", \"tai ro kai\"). I interpreted it as a qualifier of degree, similar to \"somewhat,\" \"a bit,\" or \"quite.\"\n- **kai**: The partner used this (e.g., \"tai ro kai\"). I interpreted it as a particle indicating a state of being or a soft conclusion to a thought, perhaps meaning \"so it is\" or \"like that.\"",
+   "debrief": "YES",
+   "publish": "YES",
+   "times_asked": 1
+  }
+ },
+ "use": "publish",
+ "finished": "2026-12-18T15:18:57.280Z"
+}
