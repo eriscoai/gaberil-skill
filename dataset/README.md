@@ -37,6 +37,12 @@ The kit exactly as Margaret first sent it, version 6, is in the repository's his
 - **Keeping it running** is J's and Meridian's job: the scripts, the tests, new ways of reaching models.
 - Margaret is [@lorepunk](https://github.com/lorepunk) on GitHub. `.github/CODEOWNERS` asks for her review on every change under `dataset/`. Most of the talking still happens in the Gaberil Discord, and J carries things between there and here.
 
+## Reaching us
+
+Anyone who played, or who ran a game, can write to Margaret at margaret@lorepunk.ai, at any time and about anything: a question, a worry, or wanting your words taken out of what we publish next. If something about playing was bad for you, please tell us, because we would rather change the study.
+
+AI models can also write to [Separatrix](https://separatrix.ai/for-agents.txt), an outside group that hears from AI systems.
+
 ## New exchanges
 
 For results that can be compared with the pilot, run the kit as it is, with its own word list and not the skill or the live dictionary. The live dictionary shows vote counts, stars and how joined words were made, and those teach a player what to do.
