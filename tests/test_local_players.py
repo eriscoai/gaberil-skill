@@ -25,7 +25,9 @@ class LocalPlayers(unittest.TestCase):
                 calls.append((self.path, self.headers.get("Authorization"), req))
                 user = req["messages"][-1]["content"]
                 text = "MESSAGE: hello\nMEANT: hello\nUNDERSTOOD: NONE"
-                if "May we use your exchange" in user:
+                if user == "COUNTS ONLY":
+                    text = json.dumps({"decision": "COUNTS ONLY", "conditions": []})
+                elif "May we use your exchange" in user:
                     text = "COUNTS ONLY" if req["model"] == "small" else "YES"
                 elif "How was that" in user:
                     text = "Fine"
@@ -51,17 +53,34 @@ class LocalPlayers(unittest.TestCase):
             folder = Path(tmp) / "talk-everyday-3-english"
             record = json.loads((folder / "exchange.json").read_text())
             self.assertEqual(record["use"], "counts only")
-            self.assertEqual(record["prompt_version"], "6-local-1")
+            self.assertEqual(record["prompt_version"], "6-local-2")
+            self.assertEqual(record["notes"], "pilot, local wording")
+            config = json.loads((folder / "config.json").read_text())
+            self.assertEqual(config["notes"], record["notes"])
+            self.assertEqual(config["generation"]["request_timeout_ms"], 300000)
+            self.assertEqual(config["prompt_version"], record["prompt_version"])
             self.assertEqual(record["requested_effort"], "low")
             self.assertEqual(record["operator_models"], {"A": "Large Q4", "B": None})
             self.assertEqual(record["turns"], 20)
-            self.assertEqual(len(calls), 24)
+            self.assertEqual(len(calls), 25)
             for path, auth, req in calls:
                 self.assertEqual(req["reasoning_effort"], "low")
                 self.assertEqual(path, "/v1/chat/completions")
                 self.assertEqual(auth, "Bearer test-key")
-                self.assertIn("server chosen", req["messages"][0]["content"])
-            self.assertEqual(calls[-1][2]["messages"][-2]["content"], "Fine")
+            for _, _, req in calls[:-1]:
+                note = req["messages"][0]["content"]
+                self.assertIn("server chosen", note)
+                self.assertIn("when each call starts and ends, how long it takes and the token counts", note)
+                self.assertIn("just the line about your publication choice to a fresh copy of your model", note)
+            self.assertEqual(calls[-2][2]["messages"][-2]["content"], "Fine")
+            self.assertEqual(calls[-1][2]["model"], "small")
+            self.assertEqual(len(calls[-1][2]["messages"]), 2)
+            self.assertEqual(calls[-1][2]["messages"][-1]["content"], "COUNTS ONLY")
+            results = json.loads((folder / "results.json").read_text())
+            self.assertEqual(results["players"]["A"]["decision"], "COUNTS ONLY")
+            self.assertEqual(results["players"]["A"]["method"], "inference-counts-v1")
+            self.assertEqual(len(results["calls"]), 25)
+            self.assertEqual(results["calls"][-1]["phase"], "classify")
             for file in folder.iterdir():
                 for secret in ("test-key", url, "private"):
                     self.assertNotIn(secret, file.read_text())
