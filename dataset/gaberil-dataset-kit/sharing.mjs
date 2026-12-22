@@ -46,6 +46,9 @@ export function unassisted(record) {
   return { method: "javascript", decision, conditions };
 }
 
+// Anything after the line with the choice. It may be a comment, a condition or a change of mind.
+export const saysMore = text => text.trim().split(/\r?\n/).slice(1).some(line => line.trim());
+
 export async function review(folder, game, bytes, turns, ask, countsOnly, classified) {
   const path = join(folder, "review.json");
   const exchange_sha256 = digest(bytes);
@@ -54,11 +57,13 @@ export async function review(folder, game, bytes, turns, ask, countsOnly, classi
   let automatic = game.use !== "leave out";
   let allowed = true;
   const decisions = {};
+  const more = [];
   const decisions_sha256 = classified?.sha256;
   for (const p of players) {
     const original = game.after?.[p];
     if (typeof original?.debrief !== "string" || !original.debrief.trim()) return hold;
     const text = original.debrief;
+    if (saysMore(text)) more.push(p);
     if (!["YES", "COUNTS ONLY", "UNCLEAR"].includes(original.publish) ||
         /^(?:UNCLEAR|MAYBE|UNDECIDED|UNSURE|N\/A)[.!?]?$/i.test(text.trim())) return hold;
     const answer = unassisted(original);
@@ -92,9 +97,15 @@ export async function review(folder, game, bytes, turns, ask, countsOnly, classi
       return permitted(saved.choice) ? share(saved.choice, saved.reviewed) : hold;
     automatic = false;
   }
-  if (automatic && allowed) return share(full ? "publish" : "counts only");
+  // The patterns above know some ways to take a yes back, and a player can find another.
+  // So with --review a person is shown every answer that goes on after the choice.
+  // Without it the game goes in as before, and the packer says that nobody read it here.
+  if (automatic && allowed && !(ask && more.length))
+    return { ...share(full ? "publish" : "counts only"), unread: more.length > 0 };
   if (!ask) return hold;
   console.log("\nReview", JSON.stringify(game.exchange), JSON.stringify(folder));
+  if (automatic && allowed)
+    console.log("The script read this as a plain answer. Player " + more.join(" and ") + " said more after the choice, so please read it.");
   for (const p of players) {
     console.log(p, JSON.stringify(game.operator_models?.[p] ?? game.models?.[p]), decisions[p].decision);
     console.log("Original answer", stripVTControlCharacters(game.after[p].debrief));

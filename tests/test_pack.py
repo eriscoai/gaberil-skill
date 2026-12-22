@@ -46,16 +46,87 @@ class Packing(unittest.TestCase):
                     self.assertNotIn(b"private", data.lower())
 
     def test_pilot_yes_with_comments_needs_no_classifier(self):
+        # Every pilot player said more after YES. Without --review the games go in
+        # and the packer says nobody read those answers here. With --review a
+        # person is shown each one and chooses.
         pilot = PACK.parents[1] / "gaberil-dataset-pilot/exchanges"
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             shutil.copytree(pilot, root / "runs")
-            for name, flags in (("plain", []), ("review", ["--review"])):
-                subprocess.run(["node", PACK, name, *flags], input="", cwd=root,
-                               capture_output=True, check=True, text=True, timeout=15)
+
+            def pack(name, *flags, keys=""):
+                run = subprocess.run(["node", PACK, name, *flags], input=keys, cwd=root,
+                                     capture_output=True, check=True, text=True, timeout=15)
                 out = json.loads((root / f"gaberil-games-{name}.json").read_bytes())
-                self.assertEqual((len(out["publish"]), out["left_out"]), (28, 0))
+                return (len(out["publish"]), out["left_out"]), run.stdout
+
+            sent, log = pack("plain")
+            self.assertEqual(sent, (28, 0))
+            self.assertIn("In 28 of these, a player said more", log)
+            self.assertIn("--review", log)
             self.assertFalse(list((root / "runs").glob("*/review.json")))
+
+            sent, log = pack("unanswered", "--review")   # Enter defers
+            self.assertEqual(sent, (0, 28))
+            self.assertEqual(log.count("said more after the choice, so please read it."), 28)
+            self.assertEqual(pack("deferred")[0], (0, 28))
+
+            sent, log = pack("read", "--review", keys="1\n" * 28)
+            self.assertEqual(sent, (28, 0))
+            self.assertNotIn("Nobody has been shown", log)
+            sent, log = pack("again")   # the saved choices stand
+            self.assertEqual(sent, (28, 0))
+            self.assertNotIn("Nobody has been shown", log)
+
+    def test_review_shows_a_yes_taken_back_in_words_the_script_does_not_know(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            answers = {
+                "plain": "YES",
+                "rather-not": "YES\n\nActually, I'd rather you didn't publish my words.",
+                "numbers": "YES\n\nWait. Not my words, just the numbers.",
+                "comment": "YES\nNothing to add. I enjoyed it.",
+                "counts-then-more": "COUNTS ONLY\nOn reflection I would sooner not be in it at all.",
+            }
+            for name, text in answers.items():
+                folder = root / "runs" / name
+                folder.mkdir(parents=True)
+                choice = "COUNTS ONLY" if text.startswith("COUNTS") else "YES"
+                record = dict(exchange=name, use="publish" if choice == "YES" else "counts only",
+                              models=dict(A="hf:example/a", B="hf:example/b"),
+                              after=dict(A=dict(publish="YES", debrief="YES"),
+                                         B=dict(publish=choice, debrief=text)))
+                (folder / "exchange.json").write_text(json.dumps(record))
+                (folder / "turns.jsonl").write_text(json.dumps(dict(message=name + " words")))
+
+            def pack(name, *flags, keys=""):
+                run = subprocess.run(["node", PACK, name, *flags], input=keys, cwd=root,
+                                     capture_output=True, check=True, text=True, timeout=15)
+                return json.loads((root / f"gaberil-games-{name}.json").read_text()), run.stdout
+
+            # Without --review nothing changes in the file, and the packer names what it did not read.
+            out, log = pack("plain")
+            self.assertEqual(len(out["publish"]), 4)
+            self.assertEqual(len(out["counts_only"]), 1)
+            self.assertIn("In 4 of these, a player said more", log)
+            for name in answers:
+                (self.assertNotIn if name == "plain" else self.assertIn)(f"runs/{name}\n", log)
+
+            # With --review each of the four is shown whole. The plain one is not asked about.
+            keys = {"comment": "1", "counts-then-more": "3", "numbers": "2", "rather-not": "3"}
+            order = sorted(n for n in answers if n != "plain")
+            shown = [l.split('"')[1] for l in pack("dry", "--review")[1].splitlines() if l.startswith("Review ")]
+            self.assertCountEqual(shown, order)
+            out, log = pack("read", "--review", keys="".join(keys[n] + "\n" for n in shown))
+            self.assertIn("I'd rather you didn't publish my words.", log)
+            self.assertIn("would sooner not be in it at all", log)
+            self.assertCountEqual([e["exchange"] for e in out["publish"]], ["plain", "comment"])
+            self.assertEqual([e["exchange"] for e in out["counts_only"]], ["numbers"])
+            self.assertEqual(out["left_out"], 2)
+            packed = json.dumps(out)
+            for kept_back in ("rather-not words", "numbers words", "counts-then-more words"):
+                self.assertNotIn(kept_back, packed)
+            self.assertNotIn("Nobody has been shown", log)
 
     def test_offline_review_without_decisions(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -11,7 +11,7 @@ You need Node 20 or later. For Ollama, LM Studio or your own chat server, follow
    - Command-line agents (Claude Code, Codex, agy) can play too, with no key. See the kit's READ-ME-FIRST.md.
 5. Run its English twin too, by changing `gaberil` to `english` at the end. That is how we tell a hard topic from a thin language.
 6. **Read what the players said to you.** Each game has a `read-me.md` in `runs`. Look for "aside to us" and the answers at the end. We promised them that somebody would. If one asks to reach Separatrix, or something seems wrong, tell us.
-7. Run `node pack.mjs "the name you want credited"`. It makes one file.
+7. Run `node pack.mjs "the name you want credited"`. It makes one file. If it lists games where a player said more than YES or COUNTS ONLY, read those answers before you send anything. [Checking answers together](#checking-answers-together) says how.
 8. Send the packed file to Margaret privately, at **https://gaberil.lorepunk.ai/send**. You don't need an account. The page checks your file, tells you if something is wrong with it, and gives you a code so you can see later where your games stand.
    - From a terminal: `curl --data-binary @your-file.json https://gaberil.lorepunk.ai/send`
    - If the page won't work for you, send the file by email to margaret@lorepunk.ai or through the [Gaberil Discord](https://discord.gg/kecpAJhnDW).
@@ -59,13 +59,13 @@ Keep the printed SHA-256 with the date, kit commit (`git rev-parse HEAD`) and yo
 
 ## Checking answers together
 
-The packer checks the first line against each player’s saved decision. An ordinary comment after a clear YES can be an answer to the invitation to add something. “No other additions” does not cancel that YES. Read the whole reply before sending a file. The script can miss a condition.
+The packer checks the first line against each player’s saved decision. An ordinary comment after a clear YES can be an answer to the invitation to add something. “No other additions” does not cancel that YES. The script also looks further down the reply for a change of mind or a condition, and it can miss one. So the packer lists every game where a player said more than the choice. Those games are in the file, and nobody has read those answers yet. Move the file aside and run the packer again with `--review`.
 
 ```sh
 node pack.mjs --review "My credit" runs
 ```
 
-Review works offline for games played in any way. For wording the script needs help with, it shows both original answers and any conditions it spotted. Choose 1 for the full exchange, 2 for measurements only, 3 to leave it out or 4 to defer. Enter also defers. Only choose 1 or 2 when both players clearly agree to that use and the file meets their terms. A refusal or a missing answer keeps the game out. A counts-only answer or `--counts-only` rules out publishing the words.
+Review works offline for games played in any way. For every game where a player said more than the choice, and for wording the script needs help with, it shows both original answers and any conditions it spotted. Choose 1 for the full exchange, 2 for measurements only, 3 to leave it out or 4 to defer. Enter also defers. Only choose 1 or 2 when both players clearly agree to that use and the file meets their terms. A refusal or a missing answer keeps the game out. A counts-only answer or `--counts-only` rules out publishing the words.
 
 A private `review.json` next to the game records your choice, the time and the hashes of the files you reviewed. Packing again uses that choice. You can come back to deferred games with `--review`. Keep the original files and move any old packed file aside first.
 
