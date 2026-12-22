@@ -71,6 +71,11 @@ export function parse(raw) {
     else if (key) out[key] += "\n" + line;
     else if (line.trim()) loose.push(line.trim());
   }
+  // DONE after the last sentence of a MESSAGE is the same signal as DONE on a line of its own. Players write
+  // it that way, and missing it keeps a pair talking after both have said goodbye. It is taken off the
+  // message, as "DONE:" already is. A DONE inside a sentence, or in a note about the partner, is left alone.
+  const last = out.message?.match(/^([\s\S]*[.!?…]["'”’)\]*]*)[ \t]+\**DONE\**[.!]?\s*$/);
+  if (last) { out.message = last[1]; out.done ??= ""; }
   out.outside = loose.join("\n") || null;   // anything said before the first label: kept and shown to us, never to the partner
   const finished = out.done !== null;
   for (const k in out) if (out[k] !== null) out[k] = out[k].trim() || null;
