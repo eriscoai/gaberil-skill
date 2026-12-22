@@ -3,6 +3,7 @@
 //   node pack.mjs "the name you want credited" runs runs-mixed
 // Games where BOTH players said YES go in whole. For COUNTS ONLY, numbers go in and no words.
 // For everything else, only how many there were. Pretend games are skipped.
+// Add --review to be shown every answer that says more than the choice, and to choose for each game.
 import { readEvidence } from "./evidence.mjs";
 import { bundle } from "./bundle.mjs";
 import { review } from "./review.mjs";
@@ -13,6 +14,7 @@ import { join } from "node:path";
 const args = process.argv.slice(2);
 const withEvidence = args.includes("--evidence");
 const included = [];
+const unread = [];   // games that go in although a player said more than the choice and nobody was shown it
 const interactive = args.includes("--review");
 const countsOnly = args.includes("--counts-only");
 for (const flag of ["--review", "--counts-only", "--evidence"]) if (args.includes(flag)) args.splice(args.indexOf(flag), 1);
@@ -55,6 +57,7 @@ try {
         continue;
       }
       if (!e.run_by) out.without_run_by++;
+      if (checked.unread) unread.push(folder);
       const turns = transcript.toString().split("\n").filter(Boolean).map((l) => JSON.parse(l));
       if (!countsOnly && checked.use === "publish") {
         // Command-line flags belong to the runner. They can contain private settings.
@@ -76,4 +79,9 @@ const bytes = withEvidence ? await bundle(out, included) : JSON.stringify(out, n
 writeFileSync(file, bytes, { flag: "wx", mode: 0o600 });
 console.log("SHA-256", createHash("sha256").update(bytes).digest("hex"), file);
 console.log(`Made ${file}: ${out.publish.length} to publish, ${out.counts_only.length} as numbers only, ${out.left_out} left out, ${out.unfinished} unfinished.`);
+if (unread.length) {
+  console.log(`\nIn ${unread.length} of these, a player said more after YES or COUNTS ONLY. The script looks for a change of mind there and can miss one. Nobody has been shown these answers by this command:`);
+  for (const folder of unread) console.log("  " + folder);
+  console.log("Before you send the file, read them and choose for each game. Move this file aside and run the same command with --review.");
+}
 if (out.without_run_by) console.log(`${out.without_run_by} of these were run without --run-by, so their players were told that Margaret Corvid was paying. Please say so if that was not true.`);

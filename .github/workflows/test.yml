@@ -18,4 +18,8 @@ jobs:
         with:
           node-version: 22
       - run: node --version
+      # Two tests need the kit's optional packages (the tokenizer and the ZIP writer).
+      # Without this step they are skipped, and one of them checks what goes in an evidence ZIP.
+      - run: npm install --no-audit --no-fund
+        working-directory: dataset/gaberil-dataset-kit
       - run: python -m unittest discover tests
