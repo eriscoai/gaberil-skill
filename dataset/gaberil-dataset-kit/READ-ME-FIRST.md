@@ -183,5 +183,7 @@ Nothing about the protocol or the notes for API players has changed. `prompt_ver
 - `run.mjs` accepts `cli:` players (`cli-players.mjs`, `pty_run.py`), chooses the folder of notes to match the players, and has `--calls`.
 - Each `exchange.json` now records which folder of notes was used, as `notes`.
 - `--out` and `--spent` can be given as full paths.
+- A message that ends with DONE after its last sentence now counts as DONE, and the word is not passed on to the partner. Before, only DONE on a line of its own, or `DONE:`, was read. Two players in the mixed couples of 18 December wrote it the first way and were kept talking for six more messages.
+- `pack.mjs` lists every game where a player said more than YES or COUNTS ONLY, and `pack.mjs --review` shows each of those answers and asks you to choose.
 
 The kit exactly as Margaret sent it is in the repository's history at commit `ac6637c`.
